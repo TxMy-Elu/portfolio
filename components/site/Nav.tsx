@@ -1,104 +1,104 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import ThemeToggle from './ThemeToggle'
+import { Menu, X } from 'lucide-react'
+import { profile } from '@/lib/content'
 
 const links = [
-  { href: '#about', label: 'À propos' },
-  { href: '#parcours', label: 'Parcours' },
   { href: '#projets', label: 'Projets' },
-  { href: '#stack', label: 'Stack' },
+  { href: '#about', label: 'Profil' },
+  { href: '#parcours', label: 'Parcours' },
+  { href: '#stack', label: 'Compétences' },
   { href: '#contact', label: 'Contact' },
 ]
 
-export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
-
+/** Section crossing the upper third of the screen. */
+function useCurrentSection() {
+  const [current, setCurrent] = useState('')
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setCurrent(`#${entry.target.id}`)
+      },
+      { rootMargin: '-34% 0px -65% 0px' },
+    )
+    for (const id of ['top', ...links.map((l) => l.href.slice(1))]) {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    }
+    return () => observer.disconnect()
   }, [])
+  return current
+}
+
+export default function Nav() {
+  const [open, setOpen] = useState(false)
+  const current = useCurrentSection()
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    // The menu does not exist on wide screens: close it when a tablet is turned
+    const wide = matchMedia('(min-width: 48rem)')
+    const onWide = () => setOpen(false)
+    window.addEventListener('keydown', onKey)
+    wide.addEventListener('change', onWide)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
+    }
   }, [open])
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled || open ? 'border-b border-line bg-bg/80 backdrop-blur-md' : 'border-b border-transparent'
-      }`}
-    >
-      <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:px-10" aria-label="Navigation principale">
-        <a href="#top" className="text-lg font-semibold tracking-tight" aria-label="Retour en haut">
-          TD<span className="text-accent-text">.</span>
+    <header className="fixed inset-x-0 top-0 z-50 bg-page">
+      <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Navigation principale">
+        <a
+          href="#top"
+          className="whitespace-nowrap py-3 text-xl font-bold tracking-[-0.015em]"
+          onClick={() => setOpen(false)}
+        >
+          {profile.name}
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="link-underline text-sm text-muted transition-colors hover:text-fg">
+              <a
+                href={l.href}
+                aria-current={current === l.href ? 'location' : undefined}
+                className="block py-3 font-medium decoration-accent decoration-2 underline-offset-8 hover:text-accent aria-[current]:underline"
+              >
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
-
-        <div className="flex items-center gap-2">
-          <a
-            href="/cv"
-            target="_blank"
-            rel="noopener"
-            className="btn btn-primary btn-sm hidden gap-1 sm:inline-flex"
-          >
-            CV <ArrowUpRight size={14} />
-          </a>
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="grid size-10 place-items-center rounded-full border border-line md:hidden"
-          >
-            {open ? <X size={16} /> : <Menu size={16} />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="flex min-h-12 items-center gap-2 font-semibold md:hidden"
+        >
+          {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+          {open ? 'Fermer' : 'Menu'}
+        </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-            className="h-[calc(100svh-4rem)] bg-bg px-5 pt-8 md:hidden"
-          >
-            <ul className="flex flex-col">
-              {[...links, { href: '/cv', label: 'CV' }].map((l, i) => (
-                <li key={l.href} className="border-b border-line">
-                  <a
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="group flex items-baseline justify-between py-5 text-4xl font-medium tracking-tight transition-colors active:text-accent-text hover:text-accent-text"
-                  >
-                    {l.label}
-                    <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-text">0{i + 1}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open ? (
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-page md:hidden">
+          <ul className="wrap pt-6">
+            {[...links, { href: '/cv', label: 'Mon CV' }].map((l) => (
+              <li key={l.href}>
+                <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-4xl font-bold tracking-[-0.015em]">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </header>
   )
 }

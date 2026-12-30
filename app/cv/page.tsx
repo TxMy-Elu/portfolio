@@ -2,123 +2,116 @@
 
 import { education, experiences, featuredProject, profile, projects, skills } from '@/lib/content'
 
-const contact = [profile.location, profile.email, 'linkedin.com/in/tom-doguet-7b8457271', 'github.com/TxMy-Elu']
+const contact = [
+  { label: profile.email, href: `mailto:${profile.email}` },
+  ...Object.values(profile.links).map((href) => ({ label: href.replace(/^https:\/\/(www\.)?/, ''), href })),
+]
 
 const cvProjects = [
   { name: featuredProject.name, desc: featuredProject.tagline, stack: featuredProject.stack.slice(0, 3).join(', ') },
   ...projects.slice(0, 3).map((p) => ({ name: p.name, desc: p.tagline, stack: p.stack.join(', ') })),
 ]
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-5 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">{children}</h2>
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-[1fr_4fr]">
+      <h2 className="cv-h2">{title}</h2>
+      <div>{children}</div>
+    </section>
+  )
 }
 
 export default function CVPage() {
   return (
     <>
-      <div className="no-print fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-gray-100 bg-white px-8 py-3">
-        <a href="/" className="text-xs tracking-wide text-gray-400 transition-colors hover:text-gray-700">
-          ← Portfolio
-        </a>
-        <button
-          onClick={() => window.print()}
-          className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-gray-700 transition-colors hover:text-black"
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Télécharger PDF
-        </button>
-      </div>
+      <header className="no-print fixed inset-x-0 top-0 z-50 bg-page">
+        <div className="wrap flex h-20 items-center justify-between gap-5">
+          <a href="/" className="link py-3 font-semibold">Retour au portfolio</a>
+          <button type="button" onClick={() => window.print()} className="btn">
+            Enregistrer en PDF
+          </button>
+        </div>
+      </header>
 
-      <div className="cv-wrap flex min-h-screen justify-center bg-[#f5f4f0] px-4 pb-12 pt-16 text-gray-900">
-        <div className="cv-sheet w-full max-w-[740px] bg-white px-14 py-12">
-          <header className="mb-10 pb-8" style={{ borderBottom: '1px solid #e5e5e5' }}>
-            <h1 className="mb-1 text-4xl font-black tracking-tight">{profile.name}</h1>
-            <p className="mb-6 text-sm text-gray-400">{profile.role} · Alternance Batigère × CESI</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-0.5">
+      <main className="cv-wrap flex min-h-screen justify-center bg-[#d5dcf0] px-3 pb-14 pt-28 text-[#10183a]">
+        <div className="cv-sheet w-full max-w-[850px] bg-white p-6 sm:p-14">
+          <header>
+            <h1 className="cv-h1">{profile.name}</h1>
+            <p className="mt-1 font-semibold">{profile.role}, en alternance chez Batigère</p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-5">
+              <span>{profile.location}</span>
               {contact.map((c) => (
-                <span key={c} className="text-xs text-gray-500">{c}</span>
+                <a key={c.href} href={c.href} className="underline underline-offset-2">{c.label}</a>
               ))}
-            </div>
+            </p>
           </header>
 
-          <section className="mb-9">
-            <Heading>Expérience</Heading>
-            <div className="space-y-5">
+          <Section title="Expérience">
+            <ol className="space-y-4">
               {experiences.map((e) => (
-                <div key={e.role}>
-                  <div className="mb-0.5 flex items-baseline justify-between">
-                    <span className="text-sm font-bold">{e.role}</span>
-                    <span className="text-xs text-gray-400">{e.period}</span>
-                  </div>
-                  <p className="mb-2 text-xs text-gray-400">{e.org}</p>
-                  <ul className="space-y-1">
+                <li key={e.id}>
+                  <h3 className="cv-h3">{e.role}</h3>
+                  <p className="cv-soft">{e.org}, {e.period.charAt(0).toLowerCase() + e.period.slice(1)}</p>
+                  <ul className="mt-1 list-disc pl-5">
                     {e.points.map((p) => (
-                      <li key={p} className="flex gap-2.5 text-sm text-gray-600">
-                        <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-gray-300" />
-                        {p}
-                      </li>
+                      <li key={p}>{p}</li>
                     ))}
                   </ul>
-                </div>
+                </li>
               ))}
-            </div>
-          </section>
+            </ol>
+          </Section>
 
-          <section className="mb-9">
-            <Heading>Formation</Heading>
-            <div className="space-y-3">
+          <Section title="Formation">
+            <ul className="space-y-1.5">
               {education.map((f) => (
-                <div key={f.title} className="flex items-baseline justify-between">
-                  <div>
-                    <span className="text-sm font-semibold">{f.title}</span>
-                    <span className="text-sm text-gray-400"> · {f.school}</span>
-                  </div>
-                  <span className="ml-6 whitespace-nowrap text-xs text-gray-400">{f.period}</span>
-                </div>
+                <li key={f.title}>
+                  <strong>{f.title}</strong> <span className="cv-soft">{f.school}, {f.period}</span>
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Section>
 
-          <section className="mb-9">
-            <Heading>Compétences</Heading>
-            <div className="space-y-2.5">
+          <Section title="Compétences">
+            <ul className="space-y-1">
               {skills.map(({ domain, items }) => (
-                <div key={domain} className="flex items-baseline gap-4">
-                  <span className="w-24 shrink-0 text-xs text-gray-400">{domain}</span>
-                  <span className="text-sm text-gray-700">{items.join(', ')}</span>
-                </div>
+                <li key={domain}>
+                  <strong>{domain}&nbsp;:</strong> {items.join(', ')}
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Section>
 
-          <section>
-            <Heading>Projets</Heading>
-            <div className="space-y-3">
+          <Section title="Projets">
+            <ul className="space-y-1">
               {cvProjects.map((p) => (
-                <div key={p.name} className="flex items-baseline justify-between gap-4">
-                  <div className="flex min-w-0 items-baseline gap-3">
-                    <span className="whitespace-nowrap text-sm font-semibold">{p.name}</span>
-                    <span className="truncate text-sm text-gray-500">{p.desc}</span>
-                  </div>
-                  <span className="shrink-0 whitespace-nowrap text-xs text-gray-400">{p.stack}</span>
-                </div>
+                <li key={p.name}>
+                  <strong>{p.name}&nbsp;:</strong> {p.desc} <span className="cv-soft">({p.stack})</span>
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Section>
         </div>
-      </div>
+      </main>
 
       <style jsx global>{`
+        .cv-sheet { font-size: 1.0625rem; line-height: 1.5; }
+        .cv-h1 { font-size: 2.75rem; line-height: 1; }
+        .cv-h2 { font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0; color: #1b3a94; }
+        .cv-h3 { font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0; }
+        .cv-soft { color: #474d63; }
+        @media screen and (pointer: coarse) {
+          .cv-sheet a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+        }
+        @page { size: A4; margin: 13mm; }
         @media print {
           .no-print { display: none !important; }
-          .cv-wrap { padding: 0; background: white; min-height: auto; }
-          .cv-sheet { box-shadow: none; max-width: 100%; padding: 2rem 2.5rem; }
           body { background: white; }
-          .grain { display: none; }
+          .cv-wrap { display: block; padding: 0; background: white; min-height: 0; }
+          .cv-sheet { max-width: none; padding: 0; font-size: 10.5pt; line-height: 1.4; }
+          .cv-sheet section { grid-template-columns: 1fr 4fr; }
+          .cv-h1 { font-size: 24pt; }
+          .cv-h2, .cv-h3 { font-size: 10.5pt; line-height: 1.4; }
         }
       `}</style>
     </>

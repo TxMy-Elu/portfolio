@@ -1,11 +1,9 @@
 import About from '@/components/site/About'
 import Contact from '@/components/site/Contact'
 import Hero from '@/components/site/Hero'
-import Marquee from '@/components/site/Marquee'
 import Nav from '@/components/site/Nav'
 import Parcours from '@/components/site/Parcours'
 import Projects from '@/components/site/Projects'
-import { MotionProvider } from '@/components/site/Reveal'
 import Stack from '@/components/site/Stack'
 import { profile, seo, siteUrl, skills } from '@/lib/content'
 
@@ -42,28 +40,26 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <MotionProvider>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:bg-ink focus:px-5 focus:py-3 focus:text-page"
       >
         Aller au contenu
       </a>
-      <div className="grain" aria-hidden />
       <Nav />
       <main id="main">
         <Hero />
-        <Marquee />
+        <Projects />
         <About />
         <Parcours />
-        <Projects />
         <Stack />
         <Contact />
       </main>
-    </MotionProvider>
+    </>
   )
 }

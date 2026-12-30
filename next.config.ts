@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Static site: no nonce, so inline scripts (theme, Next runtime) need 'unsafe-inline'.
+// Static site: no nonce, so inline scripts (Next runtime) need 'unsafe-inline'.
 // Everything else is locked to our own origin. In dev, Next needs eval and
 // Vercel Analytics loads its debug scripts from va.vercel-scripts.com.
 const csp = [
@@ -31,7 +31,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Kept one day by the browser. Rename the file when a drawing changes.
+      ...(isDev ? [] : [{ source: "/scene/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }]),
+    ];
   },
 
   // Send the production *.vercel.app aliases to the custom domain so search engines index a single URL.
