@@ -10,23 +10,17 @@ export const seo = {
 export const profile = {
   name: 'Tom Doguet',
   role: 'Assistant chef de projet informatique',
-  status: 'Alternance · Batigère × CESI',
   location: 'Metz, France',
   email: 'to.doguet@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/tom-doguet-7b8457271',
     github: 'https://github.com/TxMy-Elu',
   },
-  quote: "Un bon logiciel n'est pas celui qui sort le plus vite, c'est celui qui a encore du sens un an plus tard.",
+  quote: 'Un bon logiciel n’est pas celui qui sort le plus vite, c’est celui qui a encore du sens un an plus tard.',
 }
 
-export const stats = [
-  { value: '49 481', label: 'matchs historiques modélisés dans matchday-ai' },
-  { value: '2', label: 'applications en production : matchday-ai et wisikard.fr' },
-  { value: 'Bac+5', label: 'MAALSI en cours au CESI, jusqu’en 2028' },
-]
-
 export type Experience = {
+  id: string
   role: string
   org: string
   period: string
@@ -36,8 +30,9 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    id: 'chef-de-projet',
     role: 'Assistant chef de projet informatique',
-    org: 'Batigère · alternance',
+    org: 'Batigère, en alternance',
     period: 'Depuis 2026',
     current: true,
     points: [
@@ -48,8 +43,9 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: 'concepteur',
     role: 'Concepteur logiciels',
-    org: 'Batigère · alternance',
+    org: 'Batigère, en alternance',
     period: '2025 - 2026',
     points: [
       'Développement applicatif sur le système d’information',
@@ -59,7 +55,8 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    role: 'Développeur web · stage',
+    id: 'sendix',
+    role: 'Développeur web, en stage',
     org: 'Sendix',
     period: '2025',
     points: [
@@ -78,8 +75,8 @@ export type Education = {
 }
 
 export const education: Education[] = [
-  { title: 'Mastère MAALSI (Manager en architecture et applications logicielles des SI)', school: 'CESI · alternance', period: '2026 - 2028', current: true },
-  { title: 'Bachelor CDA (Concepteur développeur d’applications)', school: 'CESI · alternance', period: '2025 - 2026' },
+  { title: 'Mastère MAALSI (Manager en architecture et applications logicielles des SI)', school: 'CESI, en alternance', period: '2026 - 2028', current: true },
+  { title: 'Bachelor CDA (Concepteur développeur d’applications)', school: 'CESI, en alternance', period: '2025 - 2026' },
   { title: 'BTS SIO', school: 'Lycée Raymond Poincaré', period: '2023 - 2025' },
   { title: '1re année informatique', school: 'Université de Lorraine', period: '2022 - 2023' },
   { title: 'Baccalauréat STI2D', school: 'Lycée Raymond Poincaré', period: '2022' },
@@ -90,43 +87,46 @@ export type Project = {
   tagline: string
   description: string
   stack: string[]
-  live?: string
-  repo?: string
-  context: string
+  live: string
 }
 
 export const featuredProject = {
   name: 'matchday-ai',
-  tagline: 'Prédiction de matchs internationaux',
-  description:
-    'Probabilités victoire / nul / défaite, buts attendus et distribution complète des scores pour n’importe quelle affiche de la Coupe du monde 2026. Ratings Elo, GLM de Poisson corrigé Dixon-Coles et simulation Monte Carlo du tableau final. Un modèle interprétable plutôt qu’une boîte noire.',
+  tagline: 'Prédire les matchs de la Coupe du monde 2026',
   stack: ['Python', 'FastAPI', 'scikit-learn', 'statsmodels', 'React'],
-  live: 'https://matchday-ai.vercel.app',
   repo: 'https://github.com/TxMy-Elu/matchday-ai',
-  figures: [
-    { value: '49 481', label: 'matchs, 1872 → 2026' },
-    { value: '20 000', label: 'tirages Monte Carlo' },
-    { value: 'Elo + Poisson', label: 'modèle calibré' },
+  // Figures come from the repo: README.md and backend/ratings/backtest_2018.json
+  story: [
+    {
+      title: 'Le problème',
+      text: 'La France et l’Argentine ne se sont affrontées que 13 fois depuis 1930. Un modèle qui apprendrait affiche par affiche n’aurait presque aucun exemple.',
+    },
+    {
+      title: 'Mon choix',
+      text: 'Noter chaque équipe avec un Elo recalculé sur plus de 49 000 matchs depuis 1872, puis estimer les buts avec une loi de Poisson corrigée. Chaque chiffre affiché peut se vérifier à la main.',
+    },
+    {
+      title: 'Le résultat',
+      text: '60 % d’issues bien prédites sur 8 210 matchs joués depuis 2018, contre 48 % en misant toujours sur l’issue la plus fréquente.',
+    },
   ],
 }
 
 export const projects: Project[] = [
   {
     name: 'Wisikard',
-    tagline: 'Cartes de visite numériques',
-    description: 'Plateforme menée de la conception à la mise en production, aujourd’hui maintenue par l’équipe Sendix.',
+    tagline: 'La carte de visite numérique de Sendix',
+    description:
+      'Pendant mon stage chez Sendix en 2025, j’ai conçu et développé Wisikard, de la modélisation des données à la mise en production. L’équipe Sendix a pris la suite et fait vivre le site aujourd’hui.',
     stack: ['Laravel', 'Tailwind CSS'],
     live: 'https://wisikard.fr',
-    context: 'Pro · 2025',
   },
 ]
 
 export const skills = [
-  { domain: 'Pilotage', items: ['Gestion de projet', 'Méthodes agiles', 'Planning & jalons', 'Suivi des risques', 'Recueil de besoin'] },
+  { domain: 'Pilotage', items: ['Gestion de projet', 'Méthodes agiles', 'Planning et jalons', 'Suivi des risques', 'Recueil de besoin'] },
   { domain: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Flutter'] },
   { domain: 'Backend', items: ['Laravel', 'Spring Boot', 'Java', 'PHP', 'FastAPI'] },
-  { domain: 'Données & ML', items: ['PL/SQL · SQL Oracle', 'ETL Talend', 'MySQL · PostgreSQL', 'Python', 'scikit-learn · statsmodels'] },
+  { domain: 'Données et ML', items: ['PL/SQL', 'SQL Oracle', 'ETL Talend', 'MySQL', 'PostgreSQL', 'Python', 'scikit-learn', 'statsmodels'] },
   { domain: 'Outils', items: ['Git', 'Figma', 'IntelliJ', 'VS Code', 'Vercel'] },
 ]
-
-export const marquee = ['Gestion de projet', 'React', 'Spring Boot', 'PL/SQL', 'Laravel', 'Python', 'Next.js', 'Méthodes agiles', 'Flutter', 'FastAPI', 'ETL']
