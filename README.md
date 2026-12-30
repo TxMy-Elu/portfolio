@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio de Tom Doguet
 
-## Getting Started
+Site personnel : [www.tom-doguet.app](https://www.tom-doguet.app)
 
-First, run the development server:
+## Lancer le projet
+
+Il faut Node 26 et pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site s'ouvre sur [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Commande | Rôle |
+|---|---|
+| `pnpm dev` | Lancer le site en développement |
+| `pnpm build` puis `pnpm start` | Construire et lancer la version de production |
+| `pnpm typecheck` | Vérifier les types |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Où modifier quoi
 
-## Learn More
+| Fichier | Contenu |
+|---|---|
+| `lib/content.ts` | Tous les textes : expériences, formations, projets, compétences, liens |
+| `components/site/` | Les sections de la page |
+| `app/globals.css` | Les couleurs et les styles communs |
+| `app/cv/` | Le CV, imprimable en PDF |
+| `lib/matchday.ts` | Les notes des équipes et les formules reprises de matchday-ai |
+| `lib/relief.ts` | Le relief 3D des scores, chargé seulement quand la section approche |
+| `public/scene/` | Le décor de l'accueil : étoiles, ville et personnage |
 
-To learn more about Next.js, take a look at the following resources:
+## Technique
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js, React, TypeScript, Tailwind CSS et three.js. Hébergé sur Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Crédits
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Ville de Metz dessinée à partir des données [© OpenStreetMap](https://www.openstreetmap.org/copyright), sous licence ODbL
+- Prédictions issues de [matchday-ai](https://github.com/TxMy-Elu/matchday-ai)
+- Police [Gabarito](https://fonts.google.com/specimen/Gabarito)
